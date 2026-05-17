@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Deppak Novelty</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#f5f6fa;
+}
+
+/* NAVBAR */
+
+.navbar{
+position:sticky;
+top:0;
+z-index:1000;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:#ff6b00;
+}
+
+.search-box{
+display:flex;
+width:40%;
+}
+
+.search-box input{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:8px 0 0 8px;
+outline:none;
+}
+
+.search-box button{
+padding:12px 20px;
+border:none;
+background:#ff6b00;
+color:white;
+border-radius:0 8px 8px 0;
+cursor:pointer;
+}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:20px;
+}
+
+.nav-links a{
+text-decoration:none;
+color:#333;
+font-weight:500;
+}
+
+/* HERO */
+
+.hero{
+height:400px;
+background:url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600&auto=format&fit=crop') center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+inset:0;
+background:rgba(0,0,0,0.5);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+color:white;
+}
+
+.hero h1{
+font-size:55px;
+}
+
+.hero p{
+margin-top:10px;
+font-size:20px;
+}
+
+.hero-btn{
+margin-top:20px;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+background:#ff6b00;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+/* OFFERS */
+
+.offers{
+padding:40px 30px;
+}
+
+.offer-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.offer-box{
+background:white;
+padding:25px;
+border-radius:16px;
+text-align:center;
+box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.offer-box h3{
+color:#ff6b00;
+margin-bottom:10px;
+}
+
+/* CATEGORIES */
+
+.categories{
+padding:20px 30px;
+}
+
+.section-title{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.category-list{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.category-box{
+background:white;
+padding:12px 22px;
+border-radius:30px;
+box-shadow:0 2px 8px rgba(0,0,0,0.08);
+cursor:pointer;
+transition:0.3s;
+}
+
+.category-box:hover{
+background:#ff6b00;
+color:white;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:20px 30px 50px;
+}
+
+.product-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.product-card{
+background:white;
+border-radius:18px;
+overflow:hidden;
+position:relative;
+box-shadow:0 3px 12px rgba(0,0,0,0.08);
+transition:0.3s;
+}
+
+.product-card:hover{
+transform:translateY(-6px);
+}
+
+.product-card img{
+width:100%;
+height:240px;
+object-fit:cover;
+}
+
+.sale-badge{
+position:absolute;
+top:10px;
+left:10px;
+background:red;
+color:white;
+padding:5px 10px;
+border-radius:20px;
+font-size:11px;
+}
+
+.wishlist{
+position:absolute;
+top:10px;
+right:10px;
+width:35px;
+height:35px;
+background:white;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.product-info{
+padding:18px;
+}
+
+.product-info h3{
+margin-bottom:8px;
+}
+
+.brand{
+color:#777;
+font-size:14px;
+}
+
+.rating{
+color:#ff9900;
+margin:8px 0;
+}
+
+.price{
+font-size:24px;
+font-weight:bold;
+color:#d62828;
+margin-bottom:14px;
+}
+
+.btn{
+width:100%;
+padding:12px;
+border:none;
+border-radius:30px;
+background:#ff6b00;
+color:white;
+cursor:pointer;
+font-size:15px;
+}
+
+.reviews{
+margin-top:10px;
+font-size:13px;
+color:#777;
+}
+
+/* TESTIMONIAL */
+
+.testimonials{
+padding:50px 30px;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.testimonial-card{
+background:white;
+padding:25px;
+border-radius:18px;
+box-shadow:0 3px 12px rgba(0,0,0,0.08);
+}
+
+/* NEWSLETTER */
+
+.newsletter{
+margin:30px;
+padding:40px;
+background:white;
+border-radius:18px;
+text-align:center;
+box-shadow:0 3px 12px rgba(0,0,0,0.08);
+}
+
+.newsletter input{
+padding:12px;
+width:300px;
+border:1px solid #ddd;
+border-radius:30px;
+margin-top:15px;
+}
+
+.newsletter button{
+padding:12px 25px;
+border:none;
+background:#ff6b00;
+color:white;
+border-radius:30px;
+cursor:pointer;
+margin-left:10px;
+}
+
+/* FOOTER */
+
+footer{
+background:#111827;
+color:white;
+text-align:center;
+padding:25px;
+margin-top:30px;
+}
+
+/* FLOATING BUTTONS */
+
+.whatsapp,
+.top-btn{
+position:fixed;
+right:20px;
+width:55px;
+height:55px;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:24px;
+color:white;
+text-decoration:none;
+cursor:pointer;
+}
+
+.whatsapp{
+bottom:20px;
+background:#25D366;
+}
+
+.top-btn{
+bottom:90px;
+background:#ff6b00;
+border:none;
+}
+
+/* TOAST */
+
+#toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:#111;
+color:white;
+padding:14px 24px;
+border-radius:30px;
+opacity:0;
+transition:0.4s;
+}
+
+#toast.show{
+opacity:1;
+bottom:40px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+.navbar{
+flex-direction:column;
+gap:15px;
+}
+
+.search-box{
+width:100%;
+}
+
+.hero{
+height:300px;
+}
+
+.hero h1{
+font-size:36px;
+}
+
+.hero p{
+font-size:15px;
+}
+
+.newsletter input{
+width:100%;
+margin-bottom:10px;
+}
+
+.newsletter button{
+margin-left:0;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+<div class="logo">
+Deppak Novelty
+</div>
+
+<div class="search-box">
+<input type="text" id="searchInput" placeholder="Search products...">
+<button onclick="searchProducts()">Search</button>
+</div>
+
+<div class="nav-links">
+<a href="#">Home</a>
+<a href="#">Products</a>
+<a href="#">Offers</a>
+<a href="#">Contact</a>
+<div>🛒 <span id="cart-count">0</span></div>
+</div>
+
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1>Beauty That Shines</h1>
+
+<p>Premium Cosmetics, Makeup & Bangles Collection</p>
+
+<button class="hero-btn">
+Shop Now
+</button>
+
+</div>
+
+</section>
+
+<!-- OFFERS -->
+
+<section class="offers">
+
+<div class="offer-container">
+
+<div class="offer-box">
+<h3>50% OFF</h3>
+<p>On Makeup Kits</p>
+</div>
+
+<div class="offer-box">
+<h3>Free Delivery</h3>
+<p>Orders Above ₹999</p>
+</div>
+
+<div class="offer-box">
+<h3>New Arrival</h3>
+<p>Latest Bangles Collection</p>
+</div>
+
+<div class="offer-box">
+<h3>100% Original</h3>
+<p>Trusted Beauty Products</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+
+<h2 class="section-title">
+Top Categories
+</h2>
+
+<div class="category-list">
+
+<div class="category-box" onclick="filterProducts('all')">
+All
+</div>
+
+<div class="category-box" onclick="filterProducts('facewash')">
+Face Wash
+</div>
+
+<div class="category-box" onclick="filterProducts('lipstick')">
+Lipsticks
+</div>
+
+<div class="category-box" onclick="filterProducts('bangles')">
+Bangles
+</div>
+
+<div class="category-box" onclick="filterProducts('serum')">
+Serums
+</div>
+
+<div class="category-box" onclick="filterProducts('shampoo')">
+Shampoo
+</div>
+
+</div>
+
+</section>
+
+<!-- PRODUCTS -->
+
+<section class="products">
+
+<h2 class="section-title">
+Featured Products
+</h2>
+
+<div class="product-grid">
+
+<!-- FACEWASH -->
+
+<div class="product-card facewash">
+
+<div class="sale-badge">
+NEW
+</div>
+
+<div class="wishlist">
+❤
+</div>
+
+<img src="https://media6.ppl-media.com/tr:h-750,w-750,c-at_max,dpr-2/static/img/product/350196/joy-activated-charcoal-skin-purifying-deep-detox-face-wash-150-ml_1_display_1623246422_2be9deab.jpg">
+
+<div class="product-info">
+
+<h3>Joy Charcoal Facewash</h3>
+
+<div class="brand">
+Joy
+</div>
+
+<div class="rating">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹249
+</div>
+
+<button class="btn">
+Add To Cart
+</button>
+
+<div class="reviews">
+"Deep cleansing charcoal facewash"
+</div>
+
+</div>
+
+</div>
+
+<!-- LIPSTICK -->
+
+<div class="product-card lipstick">
+
+<div class="sale-badge">
+SALE
+</div>
+
+<div class="wishlist">
+❤
+</div>
+
+<img src="https://cosmeticsarenas.com/wp-content/uploads/2020/07/Lakme-Enrich-Satin-Lipstick-Best-Lakme-Lipstick-560x389.jpg">
+
+<div class="product-info">
+
+<h3>Lakme Lipstick</h3>
+
+<div class="brand">
+Lakme
+</div>
+
+<div class="rating">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹299
+</div>
+
+<button class="btn">
+Add To Cart
+</button>
+
+<div class="reviews">
+"Best lipstick quality"
+</div>
+
+</div>
+
+</div>
+
+<!-- SHAMPOO -->
+
+<div class="product-card shampoo">
+
+<div class="sale-badge">
+HOT
+</div>
+
+<div class="wishlist">
+❤
+</div>
+
+<img src="https://thedesifood.com/media/Pilgrim%20Spanish%20Rosemary%20&%20Biotin%20Anti%20Hairfall%20Shampoo,%20200%20ml-2.webp">
+
+<div class="product-info">
+
+<h3>Pilgrim Shampoo</h3>
+
+<div class="brand">
+Pilgrim
+</div>
+
+<div class="rating">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹399
+</div>
+
+<button class="btn">
+Add To Cart
+</button>
+
+<div class="reviews">
+"Very refreshing"
+</div>
+
+</div>
+
+</div>
+
+<!-- BANGLES -->
+
+<div class="product-card bangles">
+
+<div class="sale-badge">
+NEW
+</div>
+
+<div class="wishlist">
+❤
+</div>
+
+<img src="https://static.wixstatic.com/media/302d11_eb33da90cd344f558af43b9600e5ad78~mv2.jpg/v1/fill/w_564,h_564,al_c,q_80,enc_auto/302d11_eb33da90cd344f558af43b9600e5ad78~mv2.jpg">
+
+<div class="product-info">
+
+<h3>Designer Bangles</h3>
+
+<div class="brand">
+Fancy Collection
+</div>
+
+<div class="rating">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹249
+</div>
+
+<button class="btn">
+Add To Cart
+</button>
+
+<div class="reviews">
+"Beautiful design"
+</div>
+
+</div>
+
+</div>
+
+<!-- LIPSTICK -->
+
+<div class="product-card lipstick">
+
+<div class="sale-badge">
+BEST
+</div>
+
+<div class="wishlist">
+❤
+</div>
+
+<img src="https://m.media-amazon.com/images/I/61JtL12dD6L._AC_UL480_QL65_.jpg">
+
+<div class="product-info">
+
+<h3>Mars Lipstick</h3>
+
+<div class="brand">
+Mars
+</div>
+
+<div class="rating">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹199
+</div>
+
+<button class="btn">
+Add To Cart
+</button>
+
+<div class="reviews">
+"Great colour"
+</div>
+
+</div>
+
+</div>
+
+<!-- SERUM -->
+
+<div class="product-card serum">
+
+<div class="sale-badge">
+TREND
+</div>
+
+<div class="wishlist">
+❤
+</div>
+
+<img src="https://images.unsplash.com/photo-1583241800698-9b3f3f4a9d1f?q=80&w=1200&auto=format&fit=crop">
+
+<div class="product-info">
+
+<h3>Mamaearth Serum</h3>
+
+<div class="brand">
+Mamaearth
+</div>
+
+<div class="rating">
+⭐⭐⭐⭐⭐
+</div>
+
+<div class="price">
+₹549
+</div>
+
+<button class="btn">
+Add To Cart
+</button>
+
+<div class="reviews">
+"Glowing skin results"
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials">
+
+<h2 class="section-title">
+Customer Reviews
+</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial-card">
+<p>"Amazing quality products and fast delivery."</p>
+<h4>- Priya</h4>
+</div>
+
+<div class="testimonial-card">
+<p>"Best beauty website with original products."</p>
+<h4>- Riya</h4>
+</div>
+
+<div class="testimonial-card">
+<p>"Website looks professional and premium."</p>
+<h4>- Sneha</h4>
+</div>
+
+</div>
+
+</section>
+
+<!-- NEWSLETTER -->
+
+<section class="newsletter">
+
+<h2>
+Subscribe For Latest Offers
+</h2>
+
+<p>
+Get updates about beauty products & discounts
+</p>
+
+<input type="email" placeholder="Enter your email">
+
+<button>
+Subscribe
+</button>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+
+<p>
+© 2026 Deppak Novelty | Beauty & Cosmetics Store
+</p>
+
+</footer>
+
+<!-- FLOATING BUTTONS -->
+
+<a href="https://wa.me/919586305597" class="whatsapp">
+💬
+</a>
+
+<button class="top-btn" id="topBtn">
+↑
+</button>
+
+<!-- TOAST -->
+
+<div id="toast">
+Product Added To Cart
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* SEARCH */
+
+function searchProducts(){
+
+let input = document
+.getElementById("searchInput")
+.value
+.toLowerCase();
+
+let products =
+document.querySelectorAll(".product-card");
+
+products.forEach(function(product){
+
+let text =
+product.innerText.toLowerCase();
+
+if(text.includes(input)){
+
+product.style.display = "block";
+
+}
+else{
+
+product.style.display = "none";
+
+}
+
+});
+
+}
+
+/* CATEGORY FILTER */
+
+function filterProducts(category){
+
+let products =
+document.querySelectorAll(".product-card");
+
+products.forEach((product) => {
+
+if(category === "all"){
+
+product.style.display = "block";
+
+}
+else if(product.classList.contains(category)){
+
+product.style.display = "block";
+
+}
+else{
+
+product.style.display = "none";
+
+}
+
+});
+
+}
+
+/* CART */
+
+let cartCount = 0;
+
+let buttons =
+document.querySelectorAll(".btn");
+
+buttons.forEach(button => {
+
+button.addEventListener("click", () => {
+
+cartCount++;
+
+document.getElementById("cart-count")
+.innerText = cartCount;
+
+let toast =
+document.getElementById("toast");
+
+toast.classList.add("show");
+
+setTimeout(() => {
+
+toast.classList.remove("show");
+
+},2000);
+
+});
+
+});
+
+/* TOP BUTTON */
+
+document.getElementById("topBtn")
+.addEventListener("click", () => {
+
+window.scrollTo({
+
+top:0,
+behavior:"smooth"
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
